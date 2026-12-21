@@ -24,7 +24,34 @@ interface InstagramAPIResponse {
   };
 }
 
-// Cache simple en mémoire (en production, utilise Redis)
+// The public snapshot is synced from @tattoomatha via Composio. Only
+// permanent Sanity image URLs are stored, including covers for videos.
+export const revalidate = 300;
+const feedQuery = `*[_id == "instagram-tattoomatha" && _type == "instagramFeed" && username == "tattoomatha"][0].posts[username == "tattoomatha"]{
+  id, media_type, caption, like_count, comments_count, permalink, timestamp,
+  "media_url": image.asset->url
+}`;
+
+async function readFeed(): Promise<InstagramMedia[]> {
+  const project = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+  if (!project || !dataset) return [];
+  const url = new URL(`https://${project}.api.sanity.io/v2024-01-01/data/query/${dataset}`);
+  url.searchParams.set("query", feedQuery);
+  const res = await fetch(url, { next: { revalidate: 300 }, signal: AbortSignal.timeout(6000) });
+  if (!res.ok) return [];
+  const { result } = await res.json();
+  if (!Array.isArray(result)) return [];
+  return result.filter((p: InstagramMedia) =>
+    p?.id && /^https:\/\/(www\.)?instagram\.com\/(p|reel)\/[\w-]+\/?$/.test(p.permalink) &&
+    p.media_url?.startsWith(`https://cdn.sanity.io/images/${project}/${dataset}/`)
+  ).slice(0, 12).map((p: InstagramMedia) => {
+    const cover = p.media_url + "?w=900&fit=max&auto=format";
+    return { ...p, media_url: cover, ...(p.media_type === "VIDEO" ? { thumbnail_url: cover } : {}) };
+  });
+}
+
+// Cache for the direct Meta fallback
 let cache: {
   data: InstagramMedia[] | null;
   timestamp: number;
@@ -37,6 +64,9 @@ const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 export async function GET() {
   try {
+    const posts = await readFeed().catch(() => []);
+    if (posts.length) return NextResponse.json({ posts, cached: true });
+
     const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
     const userId = process.env.INSTAGRAM_USER_ID || process.env.INSTAGRAM_BUSINESS_ID;
 
