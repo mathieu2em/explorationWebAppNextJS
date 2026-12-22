@@ -151,20 +151,20 @@ export default function TermsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ink-900 pt-24 pb-16">
+      <main className="min-h-screen bg-[#f5f2eb] text-[#211f1b] pt-16 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-8">
+          <h1 className="text-4xl md:text-5xl font-display font-normal text-[#211f1b] mb-8">
             {t("legal.terms.title")}
           </h1>
 
-          <div className="space-y-6 text-gray-300">
-            <p className="text-sm text-gray-400">
+          <div className="space-y-6 text-[#403f3b]">
+            <p className="text-sm text-[#605e59]">
               {t("legal.lastUpdated")}: {language === "fr" ? "Janvier 2026" : "January 2026"}
             </p>
 
             {currentContent.sections.map((section, index) => (
               <section key={index}>
-                <h2 className="text-2xl font-semibold text-white mb-4">{section.title}</h2>
+                <h2 className="text-2xl font-semibold text-[#211f1b] mb-4">{section.title}</h2>
                 {section.content && <p className="leading-relaxed">{section.content}</p>}
                 {section.list && (
                   <ul className="list-disc pl-6 space-y-2">
@@ -182,3 +182,4 @@ export default function TermsPage() {
     </>
   );
 }
+
