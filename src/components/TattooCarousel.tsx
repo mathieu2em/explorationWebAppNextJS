@@ -142,17 +142,34 @@ const fallbackTattooImages = [
 type Piece = { src: string; title: string; alt: string };
 
 const selection = [
-  ["Corbeau en vol", "Raven in flight"],
   ["Étoile au sternum", "Sternum star"],
-  ["Épaule biomécanique", "Biomechanics"],
   ["La Création d’Adam", "The Creation of Adam"],
-  ["Forêt Nordique", "Northern forest"],
-  ["Phénix aux ailes déployées", "Phoenix"],
+  ["Marguerite", "Daisy"],
+  ["Feuille de Ginkgo Biloba", "Ginkgo leaf", "Ginkgo"],
+  ["Huître et Perle", "Oyster and pearl", "Huître et perle"],
+  ["Colibri et Fleur", "Hummingbird and flower", "Colibri et fleur"],
 ];
 
+const focalPoints: Record<string, string> = {
+  "Étoile au sternum": "center 66%",
+  "La Création d’Adam": "center 12%",
+  Marguerite: "center 45%",
+};
+
 function displayTitle(title: string, fr: boolean) {
-  if (!fr) return selection.find(([name]) => name === title)?.[1] ?? title;
-  return title === "Épaule biomécanique" ? "Biomécanique" : title;
+  const item = selection.find(([name]) => name === title);
+  if (item) return fr ? (item[2] ?? title) : item[1];
+  if (fr) return title === "Épaule biomécanique" ? "Biomécanique" : title;
+  return (
+    (
+      {
+        "Corbeau en vol": "Raven in flight",
+        "Épaule biomécanique": "Biomechanics",
+        "Forêt Nordique": "Northern forest",
+        "Phénix aux ailes déployées": "Phoenix",
+      } as Record<string, string>
+    )[title] ?? title
+  );
 }
 
 function curate(pieces: Piece[]) {
@@ -378,10 +395,7 @@ export default function TattooCarousel() {
                   fill
                   className="object-cover grayscale sepia-[.12] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                   style={{
-                    objectPosition:
-                      piece.title === "Étoile au sternum"
-                        ? "center 66%"
-                        : "center",
+                    objectPosition: focalPoints[piece.title] ?? "center",
                   }}
                 />
               </span>
