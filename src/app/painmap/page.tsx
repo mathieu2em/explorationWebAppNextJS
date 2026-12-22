@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { FiShare2, FiPlay, FiRotateCcw, FiInfo, FiClock, FiZap, FiHeart, FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiPlay, FiRotateCcw, FiInfo, FiClock, FiZap, FiHeart, FiArrowRight, FiDownload } from "react-icons/fi";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
 
 interface BodyZone {
@@ -118,11 +118,11 @@ const bodyZonesBack: BodyZone[] = [
 
 function getPainColor(level: number): string {
   switch (level) {
-    case 1: return "#22c55e";
-    case 2: return "#84cc16";
-    case 3: return "#eab308";
-    case 4: return "#f97316";
-    case 5: return "#ef4444";
+    case 1: return "#366659";
+    case 2: return "#666c3b";
+    case 3: return "#956320";
+    case 4: return "#a54629";
+    case 5: return "#762537";
     default: return "#6b7280";
   }
 }
@@ -207,23 +207,8 @@ export default function PainMapPage() {
       canvas.height = 1920;
       const ctx = canvas.getContext("2d")!;
 
-      // Background gradient
-      const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      gradient.addColorStop(0, "#0a0a0a");
-      gradient.addColorStop(0.5, "#1a1a2e");
-      gradient.addColorStop(1, "#0a0a0a");
-      ctx.fillStyle = gradient;
+      ctx.fillStyle = "#171716";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Decorative circles
-      ctx.beginPath();
-      ctx.arc(100, 300, 200, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(234, 179, 8, 0.1)";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(980, 1600, 250, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(234, 179, 8, 0.08)";
-      ctx.fill();
 
       const toughnessResult = getToughnessLabel(quizScore, language);
       const t = language === "fr" ? {
@@ -240,7 +225,7 @@ export default function PainMapPage() {
 
       // Title
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 64px system-ui, sans-serif";
+      ctx.font = "italic 82px Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText(t.title, canvas.width / 2, 350);
       ctx.fillText(t.subtitle, canvas.width / 2, 430);
@@ -250,16 +235,13 @@ export default function PainMapPage() {
       ctx.fillText(toughnessResult.emoji, canvas.width / 2, 700);
 
       // Score
-      ctx.font = "bold 180px system-ui, sans-serif";
-      const scoreGradient = ctx.createLinearGradient(340, 800, 740, 1000);
-      scoreGradient.addColorStop(0, "#fbbf24");
-      scoreGradient.addColorStop(1, "#f59e0b");
-      ctx.fillStyle = scoreGradient;
+      ctx.font = "190px Georgia, serif";
+      ctx.fillStyle = "#e6d8c0";
       ctx.fillText(`${quizScore}%`, canvas.width / 2, 950);
 
       // Toughness title
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 72px system-ui, sans-serif";
+      ctx.font = "68px Georgia, serif";
       ctx.fillText(toughnessResult.title, canvas.width / 2, 1100);
 
       // Description
@@ -283,23 +265,20 @@ export default function PainMapPage() {
       // CTA button
       const btnY = 1450;
       ctx.beginPath();
-      ctx.roundRect(290, btnY - 40, 500, 80, 40);
-      const btnGradient = ctx.createLinearGradient(290, btnY, 790, btnY);
-      btnGradient.addColorStop(0, "#fbbf24");
-      btnGradient.addColorStop(1, "#f59e0b");
-      ctx.fillStyle = btnGradient;
+      ctx.rect(290, btnY - 40, 500, 80);
+      ctx.fillStyle = "#e6d8c0";
       ctx.fill();
       ctx.fillStyle = "#0a0a0a";
       ctx.font = "bold 36px system-ui, sans-serif";
       ctx.fillText(t.cta, canvas.width / 2, btnY + 12);
 
       // Website
-      ctx.fillStyle = "#fbbf24";
+      ctx.fillStyle = "#e6d8c0";
       ctx.font = "bold 48px system-ui, sans-serif";
       ctx.fillText(t.site, canvas.width / 2, 1650);
 
       // Logo/Brand
-      ctx.fillStyle = "#6b7280";
+      ctx.fillStyle = "#c1b9af";
       ctx.font = "28px system-ui, sans-serif";
       ctx.fillText("MATHA TATTOO", canvas.width / 2, 1800);
 
@@ -339,8 +318,9 @@ export default function PainMapPage() {
 
   const content = {
     fr: {
-      title: "Carte de la Douleur",
-      subtitle: "Découvrez le niveau de douleur de chaque zone et testez votre tolérance",
+      title: "Carte de la",
+      accent: "douleur",
+      subtitle: "Explore les zones du corps pour comparer leur sensibilité. Les sensations varient d’une personne à l’autre.",
       front: "Avant",
       back: "Arrière",
       startQuiz: "Teste ta tolérance",
@@ -354,9 +334,9 @@ export default function PainMapPage() {
       sessionTime: "Séance",
       whyItHurts: "Pourquoi",
       days: "jours",
-      cta: "Prêt(e) à réserver?",
-      ctaButton: "Contactez-moi",
-      tip: "J'offre de la crème anesthésiante à mon studio pour votre confort!",
+      cta: "Un projet en tête ?",
+      ctaButton: "Écris-moi",
+      tip: "J'offre de la crème anesthésiante à mon studio pour ton confort.",
       selectZone: "Sélectionne une zone pour voir les détails",
       quizPrompt: "Clique sur les zones où tu oserais te faire tatouer!",
       zonesSelected: "zones sélectionnées",
@@ -368,8 +348,9 @@ export default function PainMapPage() {
       shareTip: "Ajoute un sticker lien vers matha.tattoo/painmap!",
     },
     en: {
-      title: "Pain Map",
-      subtitle: "Discover the pain level of each zone and test your tolerance",
+      title: "Pain",
+      accent: "map",
+      subtitle: "Explore the body to compare different areas. Sensitivity varies from person to person.",
       front: "Front",
       back: "Back",
       startQuiz: "Test your tolerance",
@@ -404,25 +385,15 @@ export default function PainMapPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ink-900 pt-24 pb-16">
-        {/* Header */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent mb-4"
-          >
-            {t.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-gray-400"
-          >
+      <main className="min-h-screen bg-[#f5f2eb] px-[6%] py-14 text-[#211f1b] md:py-20">
+        <header className="mx-auto mb-8 max-w-6xl border-b border-black/20 pb-8 md:mb-12 lg:flex lg:items-end lg:justify-between lg:gap-12">
+          <h1 className="font-display text-[clamp(3.25rem,6vw,6rem)] font-normal leading-none tracking-[-0.045em]">
+            {t.title} <em>{t.accent}</em>
+          </h1>
+          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#504c47] lg:mb-1">
             {t.subtitle}
-          </motion.p>
-        </div>
+          </p>
+        </header>
 
         {/* Subtle Quiz Toggle */}
         {quizMode && (
@@ -430,7 +401,7 @@ export default function PainMapPage() {
             <div className="flex justify-center">
               <button
                 onClick={() => { setQuizMode(false); resetQuiz(); }}
-                className="text-sm text-gray-400 hover:text-gray-200 transition-colors"
+                className="text-sm text-[#504c47] hover:underline transition-colors"
               >
                 {t.exitQuiz}
               </button>
@@ -438,28 +409,30 @@ export default function PainMapPage() {
           </div>
         )}
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* View toggle - above grid for alignment */}
+        <div className="max-w-6xl mx-auto">
+          {/* Front / back */}
           <div className="flex justify-center lg:justify-start gap-2 mb-6">
             <button
+              aria-pressed={view === "front"}
               onClick={() => setView("front")}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                view === "front" ? "bg-gold-500 text-ink-900" : "bg-ink-700 text-gray-300 hover:bg-ink-600"
+              className={`px-7 py-3 text-xs uppercase tracking-[0.14em] transition-colors ${
+                view === "front" ? "bg-[#171716] text-[#f5f2eb]" : "bg-[#e6e1d8] text-[#37332e] hover:bg-[#ddd5c9]"
               }`}
             >
               {t.front}
             </button>
             <button
+              aria-pressed={view === "back"}
               onClick={() => setView("back")}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                view === "back" ? "bg-gold-500 text-ink-900" : "bg-ink-700 text-gray-300 hover:bg-ink-600"
+              className={`px-7 py-3 text-xs uppercase tracking-[0.14em] transition-colors ${
+                view === "back" ? "bg-[#171716] text-[#f5f2eb]" : "bg-[#e6e1d8] text-[#37332e] hover:bg-[#ddd5c9]"
               }`}
             >
               {t.back}
             </button>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 items-start">
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-16 items-start">
             {/* Body visualization */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -467,17 +440,8 @@ export default function PainMapPage() {
               className="relative"
             >
               {/* SVG Container */}
-              <div className="bg-ink-900/50 rounded-2xl p-6 border border-ink-700">
+              <div className="bg-[#ebe7de] px-2 py-5 md:p-6">
                 <svg viewBox="0 0 320 530" className="w-full h-full max-h-[500px]">
-                  <defs>
-                    <filter id="glow">
-                      <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-                      <feMerge>
-                        <feMergeNode in="coloredBlur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
                   {zones.map((zone) => {
                     const isSelected = selectedZones.has(zone.id);
                     const isHovered = hoveredZone?.id === zone.id;
@@ -485,14 +449,23 @@ export default function PainMapPage() {
                       <path
                         key={zone.id}
                         d={zone.path}
-                        fill={quizMode && isSelected ? "#fbbf24" : getPainColor(zone.painLevel)}
-                        fillOpacity={isHovered ? 0.9 : quizMode && isSelected ? 0.9 : 0.6}
-                        stroke={isHovered || isSelected ? "#fff" : getPainColor(zone.painLevel)}
+                        fill={quizMode && isSelected ? "#171716" : getPainColor(zone.painLevel)}
+                        fillOpacity={isHovered || isSelected ? 1 : 0.84}
+                        stroke={isHovered || isSelected ? "#171716" : getPainColor(zone.painLevel)}
                         strokeWidth={isHovered || isSelected ? 2 : 1}
                         className="cursor-pointer transition-all duration-200 touch-manipulation"
-                        filter={isHovered ? "url(#glow)" : undefined}
                         onPointerEnter={(e) => e.pointerType === 'mouse' && setHoveredZone(zone)}
                         onPointerLeave={(e) => e.pointerType === 'mouse' && setHoveredZone(null)}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={language === "fr" ? zone.nameFr : zone.nameEn}
+                        aria-pressed={quizMode ? isSelected : undefined}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleZoneClick(zone);
+                          }
+                        }}
                         onPointerUp={() => handleZoneClick(zone)}
                       />
                     );
@@ -506,7 +479,7 @@ export default function PainMapPage() {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="space-y-6"
+              className="min-w-0 space-y-6"
             >
               <AnimatePresence mode="wait">
                 {showResults ? (
@@ -515,36 +488,36 @@ export default function PainMapPage() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="bg-ink-800/50 rounded-2xl p-8 border border-gold-500/30 text-center"
+                    className="py-6 text-center"
                   >
-                    <div className="text-6xl mb-4">{toughness.emoji}</div>
-                    <h3 className="text-3xl font-display font-bold text-white mb-2">{toughness.title}</h3>
-                    <div className="text-5xl font-bold text-gold-400 mb-4">{quizScore}%</div>
-                    <p className="text-gray-300 mb-6">{toughness.description}</p>
+                    <div className="text-3xl mb-4">{toughness.emoji}</div>
+                    <h3 className="text-3xl md:text-4xl font-display tracking-tight font-normal break-words mb-2">{toughness.title}</h3>
+                    <div className="text-6xl font-display italic text-[#403a31] mb-4">{quizScore}%</div>
+                    <p className="text-[#37332e] mb-6">{toughness.description}</p>
                     <div className="flex flex-col gap-4">
                       {/* Share buttons */}
                       <div className="flex justify-center gap-2">
                         <button
-                          onPointerUp={handleShare}
-                          className="flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-ink-900 font-semibold px-5 py-2.5 rounded-full"
+                          onClick={handleShare}
+                          className="flex items-center gap-2 bg-[#171716] text-[#f5f2eb] hover:bg-[#433d35] font-semibold px-5 py-2.5"
                         >
                           <FaInstagram className="w-4 h-4" />
                           <FaFacebook className="w-4 h-4" />
                           {t.shareStory}
                         </button>
                         <button
-                          onPointerUp={handleDownloadStory}
-                          className="flex items-center gap-2 bg-ink-700 text-gray-300 px-4 py-2.5 rounded-full hover:bg-ink-600"
+                          onClick={handleDownloadStory}
+                          className="flex items-center gap-2 bg-[#e6e1d8] text-[#37332e] px-4 py-2.5 hover:bg-[#ddd5c9]"
                           title={t.downloadImage}
                         >
                           <FiDownload className="w-4 h-4" />
                         </button>
                       </div>
                       {/* Tip about link sticker */}
-                      <p className="text-xs text-gray-500">{t.shareTip}</p>
+                      <p className="text-xs text-[#635d54]">{t.shareTip}</p>
                       <button
-                        onPointerUp={resetQuiz}
-                        className="flex items-center justify-center gap-2 text-gray-400 hover:text-gray-200 transition-colors text-sm py-2"
+                        onClick={resetQuiz}
+                        className="flex items-center justify-center gap-2 text-[#504c47] hover:underline transition-colors text-sm py-2"
                       >
                         <FiRotateCcw className="w-4 h-4" />
                         {t.restart}
@@ -557,13 +530,13 @@ export default function PainMapPage() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="bg-ink-800/50 rounded-2xl p-6 border border-ink-700"
+                    className="py-4"
                   >
-                    <h3 className="text-2xl font-display font-bold text-white mb-3">
+                    <h3 className="text-3xl md:text-4xl font-display tracking-tight font-normal break-words mb-3">
                       {language === "fr" ? hoveredZone.nameFr : hoveredZone.nameEn}
                     </h3>
                     <div
-                      className="inline-block px-4 py-2 rounded-full text-white font-medium mb-4"
+                      className="inline-block px-4 py-2 text-white font-medium mb-4"
                       style={{ backgroundColor: getPainColor(hoveredZone.painLevel) }}
                     >
                       {getPainLabel(hoveredZone.painLevel, language)}
@@ -575,7 +548,7 @@ export default function PainMapPage() {
                         <div
                           key={level}
                           className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
-                            level <= hoveredZone.painLevel ? "text-white scale-110" : "bg-ink-700 text-gray-500"
+                            level <= hoveredZone.painLevel ? "text-white scale-110" : "bg-[#e6e1d8] text-[#635d54]"
                           }`}
                           style={{ backgroundColor: level <= hoveredZone.painLevel ? getPainColor(level) : undefined }}
                         >
@@ -586,18 +559,18 @@ export default function PainMapPage() {
 
                     {/* Zone details */}
                     <div className="space-y-3">
-                      <div className="flex items-center gap-3 text-gray-300">
-                        <FiHeart className="w-5 h-5 text-gold-400" />
+                      <div className="flex items-center gap-3 text-[#37332e]">
+                        <FiHeart className="w-5 h-5 shrink-0 text-[#403a31]" />
                         <span className="font-medium">{t.healingTime}:</span>
                         <span>{hoveredZone.healingDays} {t.days}</span>
                       </div>
-                      <div className="flex items-center gap-3 text-gray-300">
-                        <FiClock className="w-5 h-5 text-gold-400" />
+                      <div className="flex items-center gap-3 text-[#37332e]">
+                        <FiClock className="w-5 h-5 shrink-0 text-[#403a31]" />
                         <span className="font-medium">{t.sessionTime}:</span>
                         <span>{hoveredZone.sessionHours}</span>
                       </div>
-                      <div className="flex items-start gap-3 text-gray-300">
-                        <FiZap className="w-5 h-5 text-gold-400 mt-0.5" />
+                      <div className="flex items-start gap-3 text-[#37332e]">
+                        <FiZap className="w-5 h-5 shrink-0 text-[#403a31] mt-0.5" />
                         <div>
                           <span className="font-medium">{t.whyItHurts}:</span>
                           <p className="text-sm mt-1">
@@ -608,10 +581,10 @@ export default function PainMapPage() {
                     </div>
 
                     {/* Quiz CTA */}
-                    <div className="border-t border-ink-700 pt-4 mt-4">
+                    <div className="border-t border-black/20 pt-4 mt-4">
                       <button
-                        onPointerUp={(e) => { e.stopPropagation(); setHoveredZone(null); setQuizMode(true); }}
-                        className="flex items-center justify-center gap-2 w-full text-gold-400 hover:text-gold-300 transition-colors text-sm py-2"
+                        onClick={(e) => { e.stopPropagation(); setHoveredZone(null); setQuizMode(true); }}
+                        className="flex items-center justify-center gap-2 w-full text-[#403a31] hover:underline underline-offset-4 transition-colors text-sm py-2"
                       >
                         <FiPlay className="w-4 h-4" />
                         {t.startQuiz}
@@ -624,30 +597,30 @@ export default function PainMapPage() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="bg-ink-800/50 rounded-2xl p-6 border border-gold-500/30 text-center"
+                    className="py-4 text-center"
                   >
-                    <FiZap className="w-10 h-10 text-gold-400 mx-auto mb-3" />
-                    <h3 className="text-xl font-display font-semibold text-white mb-2">{t.startQuiz}</h3>
-                    <p className="text-gray-400 mb-6">{t.quizInstructions}</p>
+                    <FiZap className="w-10 h-10 text-[#403a31] mx-auto mb-3" />
+                    <h3 className="text-3xl md:text-4xl font-display tracking-tight font-normal break-words mb-2">{t.startQuiz}</h3>
+                    <p className="text-[#504c47] mb-6">{t.quizInstructions}</p>
 
                     {selectedZones.size > 0 && (
                       <div className="mb-6">
-                        <div className="text-3xl font-bold text-gold-400 mb-1">
+                        <div className="text-4xl font-display italic text-[#403a31] mb-1">
                           {selectedZones.size}
                         </div>
-                        <div className="text-sm text-gray-400">
+                        <div className="text-sm text-[#504c47]">
                           {selectedZones.size === 1 ? t.zoneSelected : t.zonesSelected}
                         </div>
                       </div>
                     )}
 
                     <button
-                      onPointerUp={() => selectedZones.size > 0 && setShowResults(true)}
+                      onClick={() => selectedZones.size > 0 && setShowResults(true)}
                       disabled={selectedZones.size === 0}
-                      className={`flex items-center justify-center gap-2 w-full py-3 rounded-full font-semibold transition-all ${
+                      className={`flex items-center justify-center gap-2 w-full py-3 font-medium transition-all ${
                         selectedZones.size > 0
-                          ? "bg-gradient-to-r from-gold-500 to-gold-600 text-ink-900"
-                          : "bg-ink-700 text-gray-500 cursor-not-allowed"
+                          ? "bg-[#171716] text-[#f5f2eb] hover:bg-[#433d35]"
+                          : "bg-[#e6e1d8] text-[#635d54] cursor-not-allowed"
                       }`}
                     >
                       {t.seeResults}
@@ -659,18 +632,18 @@ export default function PainMapPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="bg-ink-800/50 rounded-2xl p-6 border border-ink-700"
+                    className="py-4"
                   >
-                    <div className="text-center text-gray-500 mb-6">
+                    <div className="text-center text-[#635d54] mb-6">
                       <FiInfo className="w-8 h-8 mx-auto mb-2" />
                       <p>{t.selectZone}</p>
                     </div>
 
                     {/* Subtle quiz CTA */}
-                    <div className="border-t border-ink-700 pt-5 mt-4">
+                    <div className="border-t border-black/20 pt-5 mt-4">
                       <button
-                        onPointerUp={() => setQuizMode(true)}
-                        className="flex items-center justify-center gap-2 w-full text-gold-400 hover:text-gold-300 transition-colors text-sm py-2"
+                        onClick={() => setQuizMode(true)}
+                        className="flex items-center justify-center gap-2 w-full text-[#403a31] hover:underline underline-offset-4 transition-colors text-sm py-2"
                       >
                         <FiPlay className="w-4 h-4" />
                         {t.startQuiz}
@@ -682,24 +655,24 @@ export default function PainMapPage() {
 
               {/* Pain level legend */}
               {!showResults && (
-                <div className="bg-ink-800/50 rounded-2xl p-6 border border-ink-700">
-                  <h4 className="text-lg font-semibold text-white mb-4">
+                <div className="py-4">
+                  <h4 className="font-display text-3xl italic mb-4">
                     {language === "fr" ? "Niveaux de douleur" : "Pain levels"}
                   </h4>
                   <div className="space-y-3">
                     {[1, 2, 3, 4, 5].map((level) => (
                       <div key={level} className="flex items-center gap-3">
                         <div
-                          className="w-6 h-6 rounded-full flex-shrink-0"
+                          className="w-3 h-3 rounded-full flex-shrink-0"
                           style={{ backgroundColor: getPainColor(level) }}
                         />
-                        <div className="flex-1 h-2 bg-ink-700 rounded-full overflow-hidden">
+                        <div className="flex-1 h-1 bg-[#e6e1d8] rounded-full overflow-hidden">
                           <div
                             className="h-full rounded-full"
                             style={{ backgroundColor: getPainColor(level), width: `${level * 20}%` }}
                           />
                         </div>
-                        <span className="text-sm text-gray-300 w-32 text-right">
+                        <span className="text-sm text-[#37332e] w-32 text-right">
                           {getPainLabel(level, language)}
                         </span>
                       </div>
@@ -709,43 +682,19 @@ export default function PainMapPage() {
               )}
 
               {/* Tip */}
-              <div className="bg-gradient-to-r from-gold-500/10 to-gold-600/10 border border-gold-500/30 rounded-xl p-4 text-center">
-                <p className="text-gold-400 font-medium">{t.tip}</p>
+              <div className="border-t border-black/20 pt-5 text-sm">
+                <p className="text-[#403a31] font-medium">{t.tip}</p>
               </div>
             </motion.div>
           </div>
         </div>
 
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16"
-        >
-          <div className="bg-gradient-to-r from-gold-500/10 via-gold-400/5 to-gold-500/10 rounded-2xl p-8 border border-gold-500/20 text-center">
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-3">
-              {t.cta}
-            </h2>
-            <p className="text-gray-400 mb-6 max-w-xl mx-auto">
-              {t.tip}
-            </p>
-            <Link href="/#contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-ink-900 font-semibold px-8 py-4 rounded-full text-lg shadow-lg shadow-gold-500/25"
-              >
-                {t.ctaButton}
-                <FiArrowRight className="w-5 h-5" />
-              </motion.button>
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Decorative elements */}
-        <div className="fixed top-1/4 left-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="fixed bottom-1/4 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="mx-auto mt-14 flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t border-black/20 pt-10">
+          <h2 className="font-display text-4xl italic md:text-5xl">{t.cta}</h2>
+          <Link href="/#contact" className="inline-flex items-center gap-6 bg-[#171716] px-6 py-4 text-[11px] uppercase tracking-[0.16em] text-[#f5f2eb] hover:bg-[#433d35]">
+            {t.ctaButton} <FiArrowRight size={16} aria-hidden />
+          </Link>
+        </div>
       </main>
       <Footer />
     </>

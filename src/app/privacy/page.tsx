@@ -255,20 +255,20 @@ export default function PrivacyPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ink-900 pt-24 pb-16">
+      <main className="min-h-screen bg-[#f5f2eb] text-[#211f1b] pt-16 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-8">
+          <h1 className="text-4xl md:text-5xl font-display font-normal text-[#211f1b] mb-8">
             {t("legal.privacy.title")}
           </h1>
 
-          <div className="space-y-6 text-gray-300">
-            <p className="text-sm text-gray-400">
+          <div className="space-y-6 text-[#403f3b]">
+            <p className="text-sm text-[#605e59]">
               {t("legal.lastUpdated")}: {language === "fr" ? "Janvier 2026" : "January 2026"}
             </p>
 
             {currentContent.sections.map((section, index) => (
               <section key={index}>
-                <h2 className="text-2xl font-semibold text-white mb-4">{section.title}</h2>
+                <h2 className="text-2xl font-semibold text-[#211f1b] mb-4">{section.title}</h2>
 
                 {section.content && <p className="leading-relaxed mb-3">{section.content}</p>}
 
@@ -282,7 +282,7 @@ export default function PrivacyPage() {
 
                 {section.subsections && section.subsections.map((subsection, subIndex) => (
                   <div key={subIndex} className="mt-4">
-                    <h3 className="text-xl font-semibold text-white mb-3">{subsection.subtitle}</h3>
+                    <h3 className="text-xl font-semibold text-[#211f1b] mb-3">{subsection.subtitle}</h3>
                     {subsection.content && <p className="leading-relaxed mb-2">{subsection.content}</p>}
                     {subsection.list && (
                       <ul className="list-disc pl-6 space-y-2">
@@ -302,7 +302,7 @@ export default function PrivacyPage() {
                         href="https://privacy.microsoft.com/privacystatement"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gold-400 hover:text-gold-300"
+                        className="underline underline-offset-4"
                       >
                         {language === "fr" ? "Déclaration de confidentialité de Microsoft" : "Microsoft Privacy Statement"}
                       </a>
@@ -327,3 +327,4 @@ export default function PrivacyPage() {
     </>
   );
 }
+
